@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ronjith Reji — Motion Graphics & 3D Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061735;
+      --muted:#9fb2d9;
+      --accent:#FFD54A;
+      --card:#0b2350;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#04102a);color:#e8eefb}
+    a{color:inherit}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+    header.hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .name-frame{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:18px}
+    .name{font-family:Playfair Display,serif;font-weight:700;font-size:clamp(48px,12vw,140px);letter-spacing:2px;line-height:0.9;transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .6s}
+    .subtitle{font-size:18px;color:var(--muted);opacity:.9}
+    .scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
+    .mouse{width:28px;height:44px;border-radius:18px;border:2px solid var(--muted);position:relative}
+    .wheel{width:4px;height:8px;background:var(--muted);border-radius:2px;position:absolute;left:50%;transform:translateX(-50%);top:8px;animation:wheel 1.2s infinite}
+    @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
+    section.about{min-height:60vh;padding:80px 0;display:flex;align-items:center}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+    @media(min-width:880px){.about-grid{grid-template-columns:360px 1fr}}
+    .about-box{border:2px solid transparent;padding:28px;border-radius:12px;background:linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));position:relative;overflow:visible}
+    .about-box::before{content:'';position:absolute;inset:-8px;border-radius:16px;padding:2px;background:linear-gradient(90deg, transparent, transparent);-webkit-mask:linear-gradient(#fff,#fff) content-box, linear-gradient(#fff,#fff);mask:linear-gradient(#fff,#fff) content-box, linear-gradient(#fff,#fff);border:2px solid var(--accent);pointer-events:none;transform:scale(0.98);opacity:0;transition:opacity .6s,transform .6s}
+    .about-box.visible::before{opacity:1;transform:scale(1)}
+    .about-title{font-weight:800;font-size:22px;color:var(--accent);margin-bottom:12px}
+    .about-text{color:var(--muted);line-height:1.6}
+    section.reel{padding:40px 0 80px}
+    .reel-title{font-weight:700;font-size:20px;margin-bottom:18px}
+    .carousel{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .card{min-width:320px;height:180px;border-radius:10px;background:var(--card);flex:0 0 auto;position:relative;overflow:hidden;scroll-snap-align:center;box-shadow:0 8px 24px rgba(3,9,34,0.5);cursor:pointer}
+    .card .thumb{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55);transition:transform .5s}
+    .card:hover .thumb{transform:scale(1.05)}
+    .card .meta{position:absolute;left:14px;bottom:14px}
+    .card .meta .label{font-weight:700}
+    .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,0.45);backdrop-filter:blur(2px)}
+    .play-btn:after{content:'';display:inline-block;margin-left:6px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+    section.contact{padding:60px 0;border-top:1px solid rgba(255,255,255,0.03)}
+    .contact-card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:12px;background:var(--glass);max-width:640px}
+    .contact-card a{color:var(--muted);text-decoration:none}
+    .modal{position:fixed;inset:0;background:rgba(3,6,20,0.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:1200}
+    .modal.open{display:flex}
+    .modal .frame{width:min(1100px,96%);height:60vh;background:#000;border-radius:8px;overflow:hidden;position:relative}
+    .modal .close{position:absolute;right:10px;top:8px;font-size:18px;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 8px;cursor:pointer}
+    footer{padding:28px 0;color:var(--muted);text-align:center;font-size:13px}
+    .muted{color:var(--muted)}
+    .left-title{font-weight:800;font-size:16px;color:var(--accent);margin-bottom:6px}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap name-frame">
+      <h1 class="name" id="heroName">Ronjith Reji</h1>
+      <div class="subtitle">Motion Graphics Artist • 3D Animator</div>
+    </div>
+    <div class="scroll-hint" aria-hidden>
+      <div class="mouse"><div class="wheel"></div></div>
+      <div class="muted">Scroll to explore</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about">
+      <div class="wrap about-grid">
+        <div class="about-box" id="aboutBox" role="article">
+          <div class="about-title">About Me</div>
+          <div class="about-text">
+            I’m a passionate Motion Graphics Artist and 3D Animator, excited to bring stories to life through design, animation, and visual storytelling. With a background in graphic design and hands-on practice in animation, I thrive on blending creativity with technology to craft engaging visuals that connect with people.
+            <br><br>
+            <strong>Education:</strong> Graduated with a B.A. in Animation and VFX.
+            <br>
+            <strong>Experience:</strong> Completed a one-month internship as a 3D Animator at TME FX Studio, gaining practical production experience and studio workflow understanding. Additionally, I have 6 months of professional experience as a Graphic Designer at Disha PSC, where I created visual assets and branding materials for educational content.
+          </div>
+        </div>
+        <div>
+          <div class="left-title">Quick Facts</div>
+          <p class="muted">Skills: Motion Graphics, Character Animation, 3D Compositing, Maya, Blender, After Effects, Nuke basics. Comfortable with production pipelines and collaborative studio workflows.</p>
+          <p class="muted">Based in: India • Available for remote & on-site roles</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reel wrap">
+      <div class="reel-title">Showreel</div>
+      <div class="carousel" id="carousel">
+        <div class="card" data-title="Motion Graphics Reel" data-src="https://www.youtube.com/embed/MOADC-0XzR8?autoplay=1&amp;rel=0">
+          <div class="thumb" style="background-image:url('https://img.youtube.com/vi/MOADC-0XzR8/maxresdefault.jpg')"></div>
+          <div class="play-btn" aria-hidden="true"></div>
+          <div class="meta"><div class="label">Motion Graphics Reel</div><div class="muted" style="font-size:13px">YouTube</div></div>
+        </div>
+        <div class="card" data-title="3D Animation Reel" data-src="https://www.youtube.com/embed/09-N2qmv7oA?autoplay=1&amp;rel=0">
+          <div class="thumb" style="background-image:url('https://img.youtube.com/vi/09-N2qmv7oA/maxresdefault.jpg')"></div>
+          <div class="play-btn" aria-hidden="true"></div>
+          <div class="meta"><div class="label">3D Animation Reel</div><div class="muted" style="font-size:13px">YouTube</div></div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Tip: drag horizontally or use mouse wheel to browse reels.</p>
+    </section>
+
+    <section class="contact wrap">
+      <div class="contact-card">
+        <div class="left-title">Let's Connect</div>
+        <div class="muted">Phone: <a href="tel:+917907303650">+91 7907303650</a></div>
+        <div class="muted">Email: <a href="mailto:ronjithreji666@gmail.com">ronjithreji666@gmail.com</a></div>
+        <div class="muted">LinkedIn: <a href="https://www.linkedin.com/in/ronjith-reji" target="_blank" rel="noopener">View profile</a></div>
+        <div class="muted">Available for freelance, contract, and full-time roles. Open to collaboration and studio work.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="frame" role="dialog" aria-modal="true">
+      <button class="close" id="closeBtn">✕</button>
+      <div id="videoHolder" style="width:100%;height:100%"></div>
+    </div>
+  </div>
+
+  <footer class="wrap">© <strong>Ronjith Reji</strong> — Motion Graphics & 3D Animation</footer>
+
+  <script>
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    const heroName = document.getElementById('heroName');
+    let spans;
+    function resetSpans(){
+      heroName.innerHTML = '';
+      const text = 'Ronjith Reji';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i] === ' ' ? '\u00A0' : text[i];
+        const span = document.createElement('span');
+        span.textContent = ch;
+        span.style.display = 'inline-block';
+        span.style.transition = 'transform .5s ease-out';
+        heroName.appendChild(span);
+      }
+      spans = heroName.querySelectorAll('span');
+    }
+    resetSpans();
+
+    window.addEventListener('scroll', () => {
+      const sc = Math.min(window.scrollY / window.innerHeight, 1);
+      const translateY = Math.min(sc * -40, -40);
+      const scale = Math.max(1 - sc * 0.28, 0.66);
+      heroName.style.transform = `translateY(${translateY}px) scale(${scale})`;
+      heroName.style.opacity = String(Math.max(1 - sc * 1.2, 0.25));
+      spans.forEach((s, idx) => {
+        const direction = idx % 2 === 0 ? -1 : 1;
+        const tx = Math.min(sc * 18 * direction, 30 * direction);
+        s.style.transform = `translateY(${sc * -8}px) translateX(${tx}px)`;
+      });
+    }, {passive:true});
+
+    const aboutBox = document.getElementById('aboutBox');
+    new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting) aboutBox.classList.add('visible');});
+    },{threshold:0.2}).observe(aboutBox);
+
+    const modal = document.getElementById('modal');
+    const videoHolder = document.getElementById('videoHolder');
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        videoHolder.innerHTML = `<iframe width="100%" height="100%" src="${card.getAttribute('data-src')}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    document.getElementById('closeBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{if(e.target===modal) closeModal();});
+    function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');videoHolder.innerHTML='';}
+
+    const carousel = document.getElementById('carousel');
+    carousel.addEventListener('wheel', (evt)=>{
+      if(Math.abs(evt.deltaX) < Math.abs(evt.deltaY)){
+        carousel.scrollLeft += evt.deltaY + evt.deltaX;
+        evt.preventDefault();
+      }
+    }, {passive:false});
+
+    document.querySelectorAll('.card').forEach(c=>{c.tabIndex=0;c.addEventListener('keypress',(e)=>{if(e.key==='Enter')c.click();});});
+    window.addEventListener('resize', ()=>{window.dispatchEvent(new Event('scroll'));});
+  </script>
+</body>
+</html>
